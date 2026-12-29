@@ -1,9 +1,8 @@
 const taskForm = document.getElementById("task-form");
 const taskInput = document.getElementById("task-input");
-const addTaskBtn = document.getElementById("add-task-btn");
 const taskList = document.getElementById("task-list");
 
-//Add a task 
+// Add a task
 function addTask() {
     const text = taskInput.value.trim();
 
@@ -23,11 +22,11 @@ function createTaskItem(text) {
     const li = document.createElement("li");
     li.className = "task-item";
 
-    //Mark a task as completed ----------
+    // Mark a task as completed
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.className = "task-checkbox";
-    checkbox.addEventListener("change", function() {
+    checkbox.addEventListener("change", function () {
         li.classList.toggle("completed", checkbox.checked);
     });
 
@@ -35,12 +34,12 @@ function createTaskItem(text) {
     span.className = "task-text";
     span.textContent = text;
 
-    // Delete a task 
+    // Delete a task
     const deleteBtn = document.createElement("button");
     deleteBtn.type = "button";
     deleteBtn.className = "delete-task-btn";
     deleteBtn.textContent = "Delete";
-    deleteBtn.addEventListener("click", function() {
+    deleteBtn.addEventListener("click", function () {
         li.remove();
     });
 
@@ -50,16 +49,8 @@ function createTaskItem(text) {
     return li;
 }
 
-// Clicking the Add button adds a task
-addTaskBtn.addEventListener("click", function(event) {
-    event.preventDefault(); // stop the form from reloading the page
+// Clicking Add Task or pressing Enter submits the form and adds a task
+taskForm.addEventListener("submit", function (event) {
+    event.preventDefault(); // stop the page from reloading
     addTask();
 });
-
-// Pressing Enter in the input also adds a task
-if (taskForm) {
-    taskForm.addEventListener("submit", function(event) {
-        event.preventDefault();
-        addTask();
-    });
-}
