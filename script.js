@@ -26,6 +26,7 @@ function createTaskItem(text) {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.className = "task-checkbox";
+    checkbox.setAttribute("aria-label", "Mark task as completed");
     checkbox.addEventListener("change", function () {
         li.classList.toggle("completed", checkbox.checked);
     });
